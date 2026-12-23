@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = [
         "client": "LK",
         "description": "카탈로그 디자인",
         "category": "편집 디자인",
-        "image": "./assets/image/projects/lk/ecf3f6fc-ce06-4bd8-bd0f-0f7a735b8309.jpg",
+        "image": "./assets/image/projects/lk/bb651c15-fb58-4dc9-8199-84ee072ec8cc.jpg",
         "year": 2026,
         "images": [
             "./assets/image/projects/lk/01.png",
