@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <title>Portfolio Manager</title>
+    <link rel="stylesheet" href="./admin.css">
+    <script src="./github.js" defer></script>
+    <script src="./admin.js" defer></script>
+</head>
+<body>
+    <!-- 관리자 본문: 인증이 완료된 후에만 표시 -->
+    <main id="manager" hidden>
+        <header class="manager-header">
+            <div>
+                <h1>Projects Manager</h1>
+                <p id="account" class="muted"></p>
+            </div>
+            <div class="actions">
+                <a class="button button--soft" href="../index.html">포트폴리오</a>
+                <button class="button button--soft" type="button" id="logout">로그아웃</button>
+            </div>
+        </header>
+        <section class="project-section" aria-label="프로젝트 관리">
+            <div class="section-head">
+                <div>
+                    <h2>프로젝트 목록</h2>
+                    <p id="projectCount" class="muted"></p>
+                </div>
+                <button class="button button--primary" id="addProject" type="button">+ 프로젝트 등록</button>
+            </div>
+            <div class="list" id="projectList"></div>
+            <div class="empty" id="empty" hidden>등록된 프로젝트가 없습니다.</div>
+            <div class="savebar">
+                <p id="status" role="status" aria-live="polite"></p>
+                <button class="button button--primary" id="publish" type="button" disabled>저장 및 게시</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 토큰 인증 팝업 -->
+    <dialog id="authDialog" class="dialog auth-dialog" aria-labelledby="authTitle">
+        <form id="authForm" class="dialog-content">
+            <div class="auth-mark" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            </div>
+            <h2 id="authTitle">관리자 인증</h2>
+            <p class="muted">GitHub Access Token을 입력해 주세요.</p>
+            <div class="field">
+                <label for="token">Access Token</label>
+                <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="GitHub 토큰 입력" required autofocus>
+            </div>
+            <p id="authError" class="error" role="alert" hidden></p>
+            <button class="button button--primary button--full" id="login" type="submit">접속하기</button>
+            <a class="auth-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 발급</a>
+            <a class="auth-link" href="../index.html">포트폴리오로 돌아가기</a>
+        </form>
+    </dialog>
+
+    <!-- 등록 / 수정 팝업 -->
+    <dialog id="projectDialog" class="dialog project-dialog" aria-labelledby="editTitle">
+        <form id="projectForm" class="dialog-content">
+            <div class="section-head modal-head">
+                <h2 id="editTitle">프로젝트 등록</h2>
+                <button class="icon-button" id="closeProject" type="button" aria-label="닫기">×</button>
+            </div>
+            <div class="field">
+                <label for="title">프로젝트명</label>
+                <input id="title" required placeholder="프로젝트명을 입력해 주세요.">
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="client">클라이언트</label>
+                    <input id="client" required placeholder="클라이언트명">
+                </div>
+                <div class="field">
+                    <label for="category">카테고리</label>
+                    <select id="category" required></select>
+                    <input id="newCategory" placeholder="새 카테고리명 입력" hidden>
+                </div>
+            </div>
+            <div class="field">
+                <label for="thumbnailFile">썸네일</label>
+                <input id="thumbnailFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+                <button class="upload-zone" id="thumbnailZone" type="button">
+                    <span id="thumbnailPreview" class="thumb-preview"></span>
+                    <span id="thumbnailLabel">썸네일 업로드</span>
+                    <small>이미지를 선택하거나 드래그해 주세요.</small>
+                </button>
+            </div>
+            <div class="field">
+                <div class="section-head">
+                    <label for="detailFiles">상세 이미지</label>
+                    <span class="muted" id="detailCount"></span>
+                </div>
+                <input id="detailFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple hidden>
+                <div class="detail-grid" id="detailList"></div>
+                <button class="button button--soft button--full" id="detailAdd" type="button">+ 상세 이미지 추가</button>
+                <small id="detailNote" class="muted">드래그하거나 화살표로 이미지 순서를 변경할 수 있어요.</small>
+            </div>
+            <div class="toggle-row">
+                <div>
+                    <label for="confidential">대외비 문서</label>
+                    <p class="muted">상세 페이지 진입을 제한합니다.</p>
+                </div>
+                <label class="switch"><input type="checkbox" id="confidential" aria-label="대외비 문서"><span></span></label>
+            </div>
+            <p class="muted security-note" id="confidentialNote" hidden>실제 기밀 자료는 공개 저장소에 등록하지 마세요. 기존 공개 파일은 자동 삭제되지 않습니다.</p>
+            <p class="error" id="projectError" role="alert" hidden></p>
+            <div class="actions modal-actions">
+                <button class="button button--soft" type="button" id="cancelProject">취소</button>
+                <button class="button button--primary" type="submit" id="applyProject">등록하기</button>
+            </div>
+        </form>
+    </dialog>
+    <noscript>관리자 화면을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>
