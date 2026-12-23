@@ -86,5 +86,16 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2024,
         "images": [],
         "order": 70
+    },
+    {
+        "id": "project-471ff62d-78f2-46fe-a9ce-54b8ea3b8d07",
+        "title": "인천백병원 홈페이지 메인 디자인",
+        "client": "리모플러스",
+        "category": "웹사이트",
+        "description": "",
+        "image": "",
+        "images": [],
+        "confidential": false,
+        "order": 80
     }
 ];
