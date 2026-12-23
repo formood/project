@@ -5,6 +5,17 @@
 
 window.PORTFOLIO_PROJECTS = [
     {
+        "id": "dream",
+        "title": "방과후드림 통합 플랫폼 구축",
+        "client": "교육부",
+        "description": "방과후드림 통합 관리 플랫폼 구축",
+        "category": "플랫폼·서비스",
+        "image": "./assets/image/dream-thumb.png",
+        "year": 2026,
+        "images": [],
+        "order": 10
+    },
+    {
         "id": "lk",
         "title": "LK DuraX 제품 카탈로그 제작",
         "client": "LK",
@@ -18,17 +29,6 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/lk/03.png"
         ],
         "confidential": false,
-        "order": 10
-    },
-    {
-        "id": "dream",
-        "title": "방과후드림 통합 플랫폼 구축",
-        "client": "교육부",
-        "description": "방과후드림 통합 관리 플랫폼 구축",
-        "category": "플랫폼·서비스",
-        "image": "./assets/image/dream-thumb.png",
-        "year": 2026,
-        "images": [],
         "order": 20
     },
     {
