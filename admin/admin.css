@@ -78,6 +78,9 @@ button:disabled { cursor: default; opacity: .42; }
 .dialog::backdrop { background: rgba(25,25,25,.42); }
 .auth-dialog { width: 400px; }
 .project-dialog { width: 600px; }
+.discard-dialog { width: 400px; }
+.discard-dialog .dialog-content { gap: 12px; }
+.discard-dialog .modal-actions { margin-top: 12px; }
 .dialog-content { display: flex; flex-direction: column; gap: 24px; padding: 28px; }
 .auth-dialog .dialog-content { align-items: center; text-align: center; gap: 16px; padding: 36px 28px; }
 .auth-mark { display: grid; place-items: center; width: 56px; height: 56px; background: var(--surface); border-radius: 16px; }
@@ -94,6 +97,9 @@ button:disabled { cursor: default; opacity: .42; }
 .field input:focus, .field select:focus { outline: none; border-color: #555; background: #fff; }
 .field select { appearance: none; padding-right: 38px; background-image: url("./chevron.svg"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
 .field .section-head { margin-bottom: 0; }
+.optional { color: var(--muted); font-size: 13px; font-weight: 400; }
+.remove-thumbnail { align-self: flex-end; border: 0; padding: 4px 0; background: transparent; color: var(--muted); font-size: 13px; }
+.remove-thumbnail:hover { text-decoration: underline; }
 .upload-zone { display: flex; min-height: 132px; align-items: center; justify-content: center; gap: 7px; flex-direction: column; width: 100%; background: var(--surface); border: 1px dashed #cfcfcf; border-radius: 10px; padding: 16px; font-weight: 600; }
 .upload-zone:hover, .upload-zone.is-drop { border-color: #777; background: #eee; }
 .upload-zone small { color: var(--muted); font-weight: 400; }

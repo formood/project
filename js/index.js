@@ -68,7 +68,9 @@ function initArchive(openDetail) {
             return matchesCategory && matchesQuery;
         });
 
-        // 프로젝트 배열의 첫 항목부터 최신 등록 프로젝트로 관리합니다.
+        // order가 지정된 프로젝트를 우선 표시하고, 나머지는 배열 순서를 유지합니다.
+        const rank = (project) => Number.isFinite(project.order) ? project.order : Number.MAX_SAFE_INTEGER;
+        visible.sort((a, b) => rank(a) - rank(b));
         if (sort.value === "oldest") visible.reverse();
         if (sort.value === "name") visible.sort((a, b) => a.title.localeCompare(b.title, "ko"));
 
@@ -91,15 +93,29 @@ function initArchive(openDetail) {
         const visual = document.createElement("div");
         visual.className = "work__visual";
 
+        function showPlaceholder() {
+            if (isConfidential) return;
+            const placeholder = document.createElement("span");
+            placeholder.className = "work__placeholder";
+            placeholder.textContent = "썸네일 미등록";
+            visual.append(placeholder);
+        }
+
         // 대외비 프로젝트의 썸네일에는 공개 가능한 이미지만 사용합니다.
         if (project.image) {
             const image = document.createElement("img");
-            image.src = project.image;
             image.alt = project.title + " 프로젝트 썸네일";
             image.loading = "lazy";
             image.decoding = "async";
             image.draggable = false;
+            image.addEventListener("error", () => {
+                image.remove();
+                showPlaceholder();
+            }, { once: true });
             visual.append(image);
+            image.src = project.image;
+        } else {
+            showPlaceholder();
         }
 
         if (isConfidential) {

@@ -356,6 +356,15 @@
     background: var(--archive-surface);
 }
 
+.work__placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--archive-muted);
+    font-size: var(--caption-c12, 12px);
+}
+
 .work__visual img {
     width: 100%;
     height: 100%;
@@ -460,7 +469,7 @@
 
 html.is-detail-open {
     overflow: hidden;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: auto;
 }
 
 .project-detail {

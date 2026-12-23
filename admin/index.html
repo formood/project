@@ -83,17 +83,18 @@
                 </div>
             </div>
             <div class="field">
-                <label for="thumbnailFile">썸네일</label>
+                <label for="thumbnailFile">썸네일 <span class="optional">(선택)</span></label>
                 <input id="thumbnailFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
                 <button class="upload-zone" id="thumbnailZone" type="button">
                     <span id="thumbnailPreview" class="thumb-preview"></span>
                     <span id="thumbnailLabel">썸네일 업로드</span>
                     <small>이미지를 선택하거나 드래그해 주세요.</small>
                 </button>
+                <button class="remove-thumbnail" id="removeThumbnail" type="button" hidden>썸네일 제거</button>
             </div>
             <div class="field">
                 <div class="section-head">
-                    <label for="detailFiles">상세 이미지</label>
+                    <label for="detailFiles">상세 이미지 <span class="optional">(선택)</span></label>
                     <span class="muted" id="detailCount"></span>
                 </div>
                 <input id="detailFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple hidden>
@@ -115,6 +116,17 @@
                 <button class="button button--primary" type="submit" id="applyProject">등록하기</button>
             </div>
         </form>
+    </dialog>
+    <!-- 작성 취소 확인 팝업 -->
+    <dialog id="discardDialog" class="dialog discard-dialog" aria-labelledby="discardTitle" aria-describedby="discardDescription">
+        <div class="dialog-content">
+            <h2 id="discardTitle">작성을 취소하시겠습니까?</h2>
+            <p id="discardDescription" class="muted">작성 중인 내용은 저장되지 않습니다.</p>
+            <div class="actions modal-actions">
+                <button class="button button--soft" id="keepEditing" type="button" autofocus>계속 작성</button>
+                <button class="button button--primary" id="discardEditing" type="button">작성 취소</button>
+            </div>
+        </div>
     </dialog>
     <noscript>관리자 화면을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
 </body>

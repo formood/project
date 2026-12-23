@@ -9,6 +9,7 @@
     const manager = $("manager");
     const authDialog = $("authDialog");
     const projectDialog = $("projectDialog");
+    const discardDialog = $("discardDialog");
     const projectList = $("projectList");
     const detailList = $("detailList");
     const NEW_CATEGORY = "__new_category__";
@@ -27,6 +28,7 @@
     let projects = [];
     let draft = null;
     let editingId = null;
+    let editorInitial = "";
     let dirty = false;
     let publishing = false;
 
@@ -217,6 +219,7 @@
     function renderThumbnail() {
         preview($("thumbnailPreview"), draft.image);
         $("thumbnailLabel").textContent = draft.image ? "썸네일 변경" : "썸네일 업로드";
+        $("removeThumbnail").hidden = !draft.image;
     }
 
     function renderDetails() {
@@ -277,13 +280,37 @@
         renderThumbnail();
         renderDetails();
         syncConfidential();
+        editorInitial = editorSnapshot();
         projectDialog.showModal();
+    }
+
+    // 실제 입력값과 이미지 상태를 함께 비교합니다.
+    function editorSnapshot() {
+        return JSON.stringify({
+            title: $("title").value,
+            client: $("client").value,
+            category: $("category").value,
+            newCategory: $("category").value === NEW_CATEGORY ? $("newCategory").value : "",
+            confidential: $("confidential").checked,
+            image: draft.image || "",
+            images: draft.images
+        });
+    }
+
+    function requestCloseEditor() {
+        if (!draft) return;
+        if (editorSnapshot() !== editorInitial) {
+            if (!discardDialog.open) discardDialog.showModal();
+            return;
+        }
+        closeEditor();
     }
 
     function closeEditor() {
         projectDialog.close();
         draft = null;
         editingId = null;
+        editorInitial = "";
         pruneUploads();
     }
 
@@ -326,9 +353,27 @@
     }
 
     $("addProject").addEventListener("click", () => openEditor());
-    $("closeProject").addEventListener("click", closeEditor);
-    $("cancelProject").addEventListener("click", closeEditor);
-    projectDialog.addEventListener("cancel", (event) => { event.preventDefault(); closeEditor(); });
+    $("closeProject").addEventListener("click", requestCloseEditor);
+    $("cancelProject").addEventListener("click", requestCloseEditor);
+
+    // 파일 선택창의 cancel 이벤트는 파일 input에서 버블링될 수 있습니다.
+    // 편집 팝업은 ESC나 파일 선택 취소로 닫히지 않도록 합니다.
+    projectDialog.addEventListener("cancel", (event) => {
+        if (event.target === projectDialog) event.preventDefault();
+    });
+    for (const id of ["thumbnailFile", "detailFiles"]) {
+        $(id).addEventListener("cancel", (event) => event.stopPropagation());
+    }
+
+    $("keepEditing").addEventListener("click", () => discardDialog.close());
+    $("discardEditing").addEventListener("click", () => {
+        discardDialog.close();
+        closeEditor();
+    });
+    discardDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        discardDialog.close();
+    });
     $("category").addEventListener("change", () => {
         const isNew = $("category").value === NEW_CATEGORY;
         $("newCategory").hidden = !isNew;
@@ -337,6 +382,12 @@
     });
     $("confidential").addEventListener("change", syncConfidential);
     $("thumbnailZone").addEventListener("click", () => $("thumbnailFile").click());
+    $("removeThumbnail").addEventListener("click", () => {
+        if (!draft) return;
+        draft.image = "";
+        pruneUploads();
+        renderThumbnail();
+    });
     $("detailAdd").addEventListener("click", () => $("detailFiles").click());
     $("thumbnailFile").addEventListener("change", (event) => {
         chooseThumbnail(event.target.files[0]);
@@ -358,7 +409,6 @@
         const customer = $("client").value.trim();
         const confidential = $("confidential").checked;
         if (!title || !customer || !category || category === NEW_CATEGORY) { setError("projectError", "프로젝트명, 클라이언트, 카테고리를 입력해 주세요."); return; }
-        if (!confidential && !draft.image) { setError("projectError", "썸네일 이미지를 등록해 주세요."); return; }
         if (confidential && draft.images.some((path) => pending.has(path))) {
             setError("projectError", "대외비 프로젝트에는 새로운 상세 이미지를 등록할 수 없습니다. 업로드한 상세 이미지를 제거해 주세요.");
             return;
