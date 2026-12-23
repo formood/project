@@ -54,6 +54,17 @@ window.PORTFOLIO_PROJECTS = [
         "order": 40
     },
     {
+        "id": "project-296c0f3d-60bc-4666-b258-b82659aa2d2a",
+        "title": "ESG 공급망 데이터 관리 시스템 구축",
+        "client": "TFM",
+        "category": "플랫폼·서비스",
+        "description": "",
+        "image": "",
+        "images": [],
+        "confidential": false,
+        "order": 50
+    },
+    {
         "id": "gongsil",
         "title": "공실투데이 프롭테크 플랫폼 구축",
         "client": "프롭라인",
@@ -63,6 +74,6 @@ window.PORTFOLIO_PROJECTS = [
         "confidential": false,
         "year": 2024,
         "images": [],
-        "order": 50
+        "order": 60
     }
 ];
