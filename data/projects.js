@@ -54,6 +54,17 @@ window.PORTFOLIO_PROJECTS = [
         "order": 40
     },
     {
+        "id": "project-22004858-a213-478d-a96d-c8a915373d46",
+        "title": "더블티 ERP 솔루션 구축",
+        "client": "더블티",
+        "category": "플랫폼·서비스",
+        "description": "",
+        "image": "",
+        "images": [],
+        "confidential": false,
+        "order": 50
+    },
+    {
         "id": "project-296c0f3d-60bc-4666-b258-b82659aa2d2a",
         "title": "ESG 공급망 데이터 관리 시스템 구축",
         "client": "TFM",
@@ -62,7 +73,7 @@ window.PORTFOLIO_PROJECTS = [
         "image": "",
         "images": [],
         "confidential": false,
-        "order": 50
+        "order": 60
     },
     {
         "id": "gongsil",
@@ -74,6 +85,6 @@ window.PORTFOLIO_PROJECTS = [
         "confidential": false,
         "year": 2024,
         "images": [],
-        "order": 60
+        "order": 70
     }
 ];
