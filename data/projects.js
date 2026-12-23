@@ -94,7 +94,9 @@ window.PORTFOLIO_PROJECTS = [
         "category": "웹사이트",
         "description": "",
         "image": "",
-        "images": [],
+        "images": [
+            "./assets/image/projects/project-471ff62d-78f2-46fe-a9ce-54b8ea3b8d07/ef690c13-2458-486f-8491-432f79b68fe5.png"
+        ],
         "confidential": false,
         "order": 80
     }
