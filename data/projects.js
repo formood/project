@@ -60,7 +60,7 @@ window.PORTFOLIO_PROJECTS = [
         "description": "프롭테크 플랫폼 구축",
         "category": "플랫폼·서비스",
         "image": "./assets/image/gongsil-thumb.png",
-        "confidential": true,
+        "confidential": false,
         "year": 2024,
         "images": [],
         "order": 50
