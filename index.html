@@ -1,98 +1,98 @@
 <!doctype html>
 <html lang="ko">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AHNSOHYUN</title>
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/index.css">
+    <meta name="description" content="안소현의 UI/UX, 웹사이트, 플랫폼 및 편집 디자인 포트폴리오">
+    <title>AHNSOHYUN — Projects</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <script src="./js/common.js" defer></script>
+    <script src="./data/projects.js" defer></script>
+    <script src="./js/index.js" defer></script>
 </head>
+<body class="archive-page" onkeydown="if(event.key === 'F12' || (event.ctrlKey && event.shiftKey && ['I','J','C'].includes(event.key.toUpperCase())) || (event.ctrlKey && event.key.toLowerCase() === 'u')) return false;">
 
-<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false"  onkeydown="if(event.key === 'F12' || (event.ctrlKey && event.shiftKey && ['I','J','C'].includes(event.key.toUpperCase())) || (event.ctrlKey && event.key.toLowerCase() === 'u')) return false;">
-    <main class="works">
-        <header class="works__heading"><span>AHNSOHYUN</span><span>PORTFOLIO</span></header>
-        <section class="works__intro" aria-label="포트폴리오 소개">
-            <div class="works__intro-copy">
-                <h1>Ideas Into<br><em>Reality.</em></h1>
-                <p class="works__description">아이디어를 구체화하고, 경험을 설계합니다.<br>다양한 프로젝트의 과정과 결과를 담았습니다.</p>
+    <!-- ========================================
+         Header
+    ======================================== -->
+    <header class="archive-header">
+        <div class="archive-header__inner">
+            <a class="archive-logo" href="#home" aria-label="AHNSOHYUN 홈">AHNSOHYUN<span>.</span></a>
+            <div class="archive-header__actions">
+                <form class="archive-search" role="search" id="searchForm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+                    <label class="blind" for="projectSearch">프로젝트 검색</label>
+                    <input id="projectSearch" type="search" placeholder="프로젝트 검색" autocomplete="off">
+                </form>
             </div>
-            <!-- ========================================
-                이력서 다운로드
-            ======================================== -->
-            <!-- <a class="resume-button" href="resume-template.html" download="resume-template.html" aria-label="이력서 양식 다운로드"><span>이력서 다운</span>
-                <span class="resume-button__icon" aria-hidden="true">↗</span></a> -->
-        </section>
-        <section class="works__grid" aria-label="프로젝트 목록">
-            <!-- ========================================
-                방과후드림
-            ======================================== -->
-            <a class="work" href="./viewer.html?project=dream" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="방과후드림 포트폴리오 PDF 열기"><img
-                    src="./assets/image/dream-thumb.png" alt="방과후 드림 프로젝트 썸네일" loading="eager">
-                <div class="work__overlay"><span class="work__index"></span>
-                    <div class="work__info">
-                        <h2>방과후드림</h2>
-                          <p>
-                            <span>교육부</span>
-                            <span class="separator"> · </span>
-                            <span>방과후드림 통합 관리 플랫폼 구축</span>
-                        </p>
-                    </div><span class="work__arrow" aria-hidden="true">↗</span>
-                </div>
-            </a>
-            <!-- ========================================
-                회사소개서
-            ======================================== -->
-            <a class="work" href="./viewer.html?project=inis" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="-- 포트폴리오 PDF 열기"><img
-                    src="./assets/image/inis-thumb.png" alt="-- 프로젝트 썸네일" loading="eager">
-                <div class="work__overlay"><span class="work__index"></span>
-                    <div class="work__info">
-                        <h2>아이엔아이소프트</h2>
-                          <p>
-                            <span>아이엔아이소프트</span>
-                            <span class="separator"> · </span>
-                            <span>회사소개서</span>
-                        </p>
-                    </div><span class="work__arrow" aria-hidden="true">↗</span>
-                </div>
-            </a>
-            <!-- ========================================
-                한국핀테크산업협회
-            ======================================== -->
-            <a class="work" href="./viewer.html?project=korfin" target="_blank" rel="noopener noreferrer" class="project-card" aria-label="한국핀테크산업협회 포트폴리오 PDF 열기"><img
-                    src="./assets/image/korfin-thumb.png" alt="한국핀테크산업협회 프로젝트 썸네일" loading="eager">
-                <div class="work__overlay"><span class="work__index"></span>
-                    <div class="work__info">
-                        <h2>한국핀테크산업협회</h2>
-                        <p>
-                            <span>한국핀테크산업협회</span>
-                            <span class="separator"> · </span>
-                            <span>공식 홈페이지 리뉴얼</span>
-                        </p>
-                    </div><span class="work__arrow" aria-hidden="true">↗</span>
-                </div>
-            </a>
-            <!-- ========================================
-                공실투데이
-            ======================================== -->
-            <a class="work" href="./viewer.html?project=gongsil" target="_blank" rel="noopener noreferrer"><img
-                    src="./assets/image/gongsil-thumb.png" alt="공실투데이 프로젝트 썸네일" loading="eager">
-                <div class="work__overlay"><span class="work__index"></span>
-                    <div class="work__info">
-                        <h2>공실투데이</h2>
-                        <p>
-                            <span>프롭라인</span>
-                            <span class="separator"> · </span>
-                            <span>프롭테크 플랫폼 구축</span>
-                        </p>
-                    </div><span class="work__arrow" aria-hidden="true">↗</span>
-                </div>
-            </a>
-        </section>
-        <footer class="works__footer">© <span id="copyright-year"></span> AHNSOHYUN. All Rights Reserved.</footer>
-    </main>
-</body>
+        </div>
+    </header>
 
+    <!-- ========================================
+         Projects
+    ======================================== -->
+    <main class="works" id="home">
+        <section class="works__intro" aria-label="포트폴리오 소개">
+            <h1 id="archiveTitle">Projects</h1>
+            <p id="archiveDescription">아이디어를 구체화하고, 경험을 설계합니다.<br>다양한 프로젝트의 과정과 결과를 담았습니다.</p>
+        </section>
+
+        <div class="works__layout">
+            <aside class="works__sidebar" aria-label="카테고리">
+                <h2 class="works__sidebar-title">Categories</h2>
+                <div class="works__filters" id="categoryFilters" aria-label="카테고리 필터"></div>
+            </aside>
+
+            <section class="works__content" aria-label="프로젝트 목록">
+                <div class="works__controls">
+                    <p id="projectCount" role="status" aria-live="polite">프로젝트를 불러오는 중입니다.</p>
+                    <select id="projectSort" aria-label="프로젝트 정렬">
+                        <option value="newest">최신 등록순</option>
+                        <option value="oldest">오래된 등록순</option>
+                        <option value="name">이름순</option>
+                    </select>
+                </div>
+
+                <div class="works__grid" id="workGrid"></div>
+                <div class="works__empty" id="emptyState" hidden></div>
+                <noscript>프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</noscript>
+            </section>
+        </div>
+    </main>
+
+    <!-- ========================================
+         Footer / Top Button
+    ======================================== -->
+    <footer class="works__footer">
+        <span>© <span id="copyright-year"></span> AHNSOHYUN. All Rights Reserved.</span>
+    </footer>
+
+    <a class="resume-button" id="resumeDownload" href="./assets/pdf/resume.pdf" download aria-label="이력서 다운로드">
+        <span class="resume-button__label" aria-hidden="true">이력서 다운로드</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    </a>
+
+    <button class="top-button" type="button" aria-label="상단으로 이동">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </button>
+    <!-- ========================================
+         Project Detail / Image Viewer
+    ======================================== -->
+    <dialog class="project-detail" id="projectDetail" aria-labelledby="detailTitle">
+        <header class="project-detail__header">
+            <h2 id="detailTitle"></h2>
+            <button class="project-detail__close" id="detailClose" type="button" aria-label="프로젝트 상세 닫기" autofocus>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="m5 5 14 14M19 5 5 19"/>
+                </svg>
+            </button>
+        </header>
+        <div class="project-detail__scroll" id="detailScroll" tabindex="0" aria-label="프로젝트 상세 이미지">
+            <div class="project-detail__images" id="detailImages"></div>
+        </div>
+    </dialog>
+</body>
 </html>
