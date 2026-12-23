@@ -1,23 +1,24 @@
 /* ========================================
    Project Data
-   배열의 앞쪽부터 최신 등록 프로젝트입니다.
-   images 배열에 상세 이미지 경로를 순서대로 등록합니다.
+   order: 표시 순서 / confidential: 대외비
 ======================================== */
 
 window.PORTFOLIO_PROJECTS = [
-        {
+    {
         "id": "lk",
         "title": "LK DuraX 제품 카탈로그 제작",
         "client": "LK",
         "description": "카탈로그 디자인",
         "category": "편집 디자인",
-        "image": "./assets/image/lk-thumb.png",
+        "image": "./assets/image/projects/lk/ecf3f6fc-ce06-4bd8-bd0f-0f7a735b8309.jpg",
         "year": 2026,
         "images": [
             "./assets/image/projects/lk/01.png",
             "./assets/image/projects/lk/02.png",
             "./assets/image/projects/lk/03.png"
-        ]
+        ],
+        "confidential": false,
+        "order": 10
     },
     {
         "id": "dream",
@@ -27,7 +28,8 @@ window.PORTFOLIO_PROJECTS = [
         "category": "플랫폼·서비스",
         "image": "./assets/image/dream-thumb.png",
         "year": 2026,
-        "images": []
+        "images": [],
+        "order": 20
     },
     {
         "id": "inis",
@@ -37,7 +39,8 @@ window.PORTFOLIO_PROJECTS = [
         "category": "편집 디자인",
         "image": "./assets/image/inis-thumb.png",
         "year": 2026,
-        "images": []
+        "images": [],
+        "order": 30
     },
     {
         "id": "korfin",
@@ -47,7 +50,8 @@ window.PORTFOLIO_PROJECTS = [
         "category": "웹사이트",
         "image": "./assets/image/korfin-thumb.png",
         "year": 2026,
-        "images": []
+        "images": [],
+        "order": 40
     },
     {
         "id": "gongsil",
@@ -58,6 +62,7 @@ window.PORTFOLIO_PROJECTS = [
         "image": "./assets/image/gongsil-thumb.png",
         "confidential": true,
         "year": 2024,
-        "images": []
+        "images": [],
+        "order": 50
     }
 ];
