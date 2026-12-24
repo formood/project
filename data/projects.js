@@ -8,18 +8,19 @@ window.PORTFOLIO_PROJECTS = [
         "id": "dream",
         "title": "방과후드림 통합 플랫폼 구축",
         "client": "교육부",
-        "description": "방과후드림 통합 관리 플랫폼 구축",
+        "description": "방과후학교 운영과 학부모의 수강신청 경험을 하나로 연결하는 교육 서비스 플랫폼 구축 프로젝트입니다.\n\n관리자와 학부모의 서로 다른 이용 목적과 환경을 고려하여 정보 구조 및 사용자 흐름을 설계하고, 직관적이고 일관된 UI/UX 디자인을 진행했습니다.",
         "category": "플랫폼·서비스",
         "image": "./assets/image/projects/dream/04bd9c7e-5647-486d-9872-dd65bc270157.png",
         "year": 2026,
         "images": [
-            "./assets/image/projects/dream/cb6b5d6b-8d88-4758-9cb3-fa1837c72d31.png",
-            "./assets/image/projects/dream/6b6a17fe-d314-44a4-abc0-9d2de8bd8067.png",
-            "./assets/image/projects/dream/7ff5ceb8-549a-43ae-ac2f-de1ce4583b96.png",
-            "./assets/image/projects/dream/acccf077-8daa-4389-ae3b-fee72ba02d7a.png"
+            "./assets/image/projects/dream/2e663883-eaa5-41a3-9b7e-9324ac241565.png",
+            "./assets/image/projects/dream/a220e869-5b00-464d-aac9-4eef45a4e3c1.png",
+            "./assets/image/projects/dream/598b90bc-0915-41fd-b03b-ceab096ef742.png",
+            "./assets/image/projects/dream/69a1bcec-581e-4313-bc05-8da4963fd1c8.png",
+            "./assets/image/projects/dream/33c31521-8ef6-477b-a886-233552a4c8e8.png"
         ],
         "order": 10,
-        "role": "",
+        "role": "UI/UX Design",
         "url": "",
         "confidential": false
     },
