@@ -39,8 +39,21 @@ window.PORTFOLIO_PROJECTS = [
         "category": "편집 디자인",
         "image": "./assets/image/inis-thumb.png",
         "year": 2026,
-        "images": [],
-        "order": 30
+        "images": [
+            "./assets/image/projects/inis/572ceec5-7eb8-40cd-aeec-c2539a48ea80.png",
+            "./assets/image/projects/inis/986ace84-a43d-4425-9d3a-26cace7d1c5a.png",
+            "./assets/image/projects/inis/0ada7218-782f-4b57-93e7-d1291aa55157.png",
+            "./assets/image/projects/inis/d68ad3af-85ec-4ae4-9c56-14fee251ce5c.png",
+            "./assets/image/projects/inis/fdb57aba-d6cb-4b5a-bfa9-1d01d1487957.png",
+            "./assets/image/projects/inis/5ce99f77-4f65-4fd7-9628-ceb7aee5a17a.png",
+            "./assets/image/projects/inis/2eceb822-adad-4a7a-97ec-1b9dfd74a7da.png",
+            "./assets/image/projects/inis/20410cac-7ac9-403e-af34-1e613e858b2e.png",
+            "./assets/image/projects/inis/40a16d1a-5391-484f-a455-f62cae154c38.png",
+            "./assets/image/projects/inis/8f253203-d658-45c9-b0d3-6585803c13d1.png",
+            "./assets/image/projects/inis/c95020e0-ebce-41db-a193-9f3e0aa477b9.png"
+        ],
+        "order": 30,
+        "confidential": false
     },
     {
         "id": "korfin",
