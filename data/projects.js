@@ -10,10 +10,13 @@ window.PORTFOLIO_PROJECTS = [
         "client": "교육부",
         "description": "방과후드림 통합 관리 플랫폼 구축",
         "category": "플랫폼·서비스",
-        "image": "./assets/image/dream-thumb.png",
+        "image": "./assets/image/projects/dream/04bd9c7e-5647-486d-9872-dd65bc270157.png",
         "year": 2026,
         "images": [],
-        "order": 10
+        "order": 10,
+        "role": "",
+        "url": "",
+        "confidential": false
     },
     {
         "id": "lk",
@@ -37,7 +40,7 @@ window.PORTFOLIO_PROJECTS = [
         "client": "아이엔아이소프트",
         "description": "회사소개서",
         "category": "편집 디자인",
-        "image": "./assets/image/inis-thumb.png",
+        "image": "./assets/image/projects/inis/d279e570-f286-445a-bf6a-039cfde516d8.png",
         "year": 2026,
         "images": [
             "./assets/image/projects/inis/8bc19296-45a7-40eb-b2e8-dd786891dd76.png",
@@ -53,7 +56,9 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/inis/6d893f8c-181b-498c-8767-586201a684c4.png"
         ],
         "order": 30,
-        "confidential": false
+        "confidential": false,
+        "role": "",
+        "url": ""
     },
     {
         "id": "korfin",
@@ -61,10 +66,13 @@ window.PORTFOLIO_PROJECTS = [
         "client": "한국핀테크산업협회",
         "description": "공식 홈페이지 리뉴얼",
         "category": "웹사이트",
-        "image": "./assets/image/korfin-thumb.png",
+        "image": "./assets/image/projects/korfin/2dfc5bb2-147e-4781-9a16-14ab6b529d2a.png",
         "year": 2026,
         "images": [],
-        "order": 40
+        "order": 40,
+        "role": "",
+        "url": "",
+        "confidential": false
     },
     {
         "id": "project-22004858-a213-478d-a96d-c8a915373d46",
@@ -94,11 +102,13 @@ window.PORTFOLIO_PROJECTS = [
         "client": "프롭라인",
         "description": "프롭테크 플랫폼 구축",
         "category": "플랫폼·서비스",
-        "image": "./assets/image/gongsil-thumb.png",
+        "image": "./assets/image/projects/gongsil/a42c5492-4352-48a5-9daa-026364a4629c.png",
         "confidential": false,
         "year": 2024,
         "images": [],
-        "order": 70
+        "order": 70,
+        "role": "",
+        "url": ""
     },
     {
         "id": "project-471ff62d-78f2-46fe-a9ce-54b8ea3b8d07",
