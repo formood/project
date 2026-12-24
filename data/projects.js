@@ -12,7 +12,12 @@ window.PORTFOLIO_PROJECTS = [
         "category": "플랫폼·서비스",
         "image": "./assets/image/projects/dream/04bd9c7e-5647-486d-9872-dd65bc270157.png",
         "year": 2026,
-        "images": [],
+        "images": [
+            "./assets/image/projects/dream/cb6b5d6b-8d88-4758-9cb3-fa1837c72d31.png",
+            "./assets/image/projects/dream/6b6a17fe-d314-44a4-abc0-9d2de8bd8067.png",
+            "./assets/image/projects/dream/7ff5ceb8-549a-43ae-ac2f-de1ce4583b96.png",
+            "./assets/image/projects/dream/acccf077-8daa-4389-ae3b-fee72ba02d7a.png"
+        ],
         "order": 10,
         "role": "",
         "url": "",
