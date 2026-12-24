@@ -7,6 +7,27 @@ document.addEventListener("DOMContentLoaded", () => {
     initResumeDownload();
 });
 
+/* ========================================
+   Category Labels
+======================================== */
+
+const CATEGORY_LABELS = new Map([
+    ["플랫폼·서비스", "PLATFORM & SERVICE"],
+    ["웹사이트", "WEBSITE"],
+    ["편집 디자인", "EDITORIAL"],
+    ["AI 이미지 생성", "AI IMAGE"],
+    ["AI 이미지", "AI IMAGE"]
+]);
+
+function categoryLabel(value) {
+    return CATEGORY_LABELS.get(value) || String(value || "").toUpperCase();
+}
+
+function categoryKey(value) {
+    // 기존 AI 이미지 / AI 이미지 생성 데이터가 함께 있어도 탭은 하나로 묶습니다.
+    return value === "AI 이미지" ? "AI 이미지 생성" : value;
+}
+
 function initArchive(openDetail) {
     const grid = document.getElementById("workGrid");
     const filters = document.getElementById("categoryFilters");
@@ -29,26 +50,24 @@ function initArchive(openDetail) {
     }
 
     function renderFilters() {
-        const source = projects;
-        const categories = ["전체", ...new Set(projects.map((project) => project.category))];
-
+        const categories = [...new Set([
+            "플랫폼·서비스", "웹사이트", "편집 디자인", "AI 이미지 생성",
+            ...projects.map((project) => categoryKey(project.category)).filter(Boolean)
+        ])];
         filters.replaceChildren();
 
-        categories.forEach((category) => {
+        ["전체", ...categories].forEach((category, index, items) => {
             const button = document.createElement("button");
-            const label = document.createElement("span");
-            const total = document.createElement("span");
-
             button.type = "button";
             button.className = "category-button";
             button.setAttribute("aria-pressed", String(activeCategory === category));
-            label.textContent = category;
-            total.className = "category-button__count";
-            total.textContent = category === "전체"
-                ? source.length
-                : source.filter((project) => project.category === category).length;
-
-            button.append(label, total);
+            button.textContent = category === "전체" ? "ALL WORKS" : categoryLabel(category);
+            if (index < items.length - 1) {
+                const comma = document.createElement("span");
+                comma.setAttribute("aria-hidden", "true");
+                comma.textContent = ",";
+                button.append(comma);
+            }
             button.addEventListener("click", () => {
                 activeCategory = category;
                 render();
@@ -61,8 +80,8 @@ function initArchive(openDetail) {
     function render() {
         const query = search.value.trim().toLocaleLowerCase();
         const visible = projects.filter((project) => {
-            const matchesCategory = activeCategory === "전체" || project.category === activeCategory;
-            const matchesQuery = [project.title, project.client, project.description, project.category, project.year]
+            const matchesCategory = activeCategory === "전체" || categoryKey(project.category) === activeCategory;
+            const matchesQuery = [project.title, project.client, project.description, project.category, categoryLabel(project.category), project.year, project.role]
                 .join(" ").toLocaleLowerCase().includes(query);
 
             return matchesCategory && matchesQuery;
@@ -134,9 +153,6 @@ function initArchive(openDetail) {
         const info = document.createElement("div");
         info.className = "work__info";
 
-        const identity = document.createElement("div");
-        identity.className = "work__identity";
-
         const heading = document.createElement("h2");
 
         // 대외비 카드는 링크와 버튼을 생성하지 않습니다.
@@ -153,27 +169,14 @@ function initArchive(openDetail) {
             heading.append(link);
         }
 
-        identity.append(heading);
-
-        // 클라이언트와 카테고리를 같은 회색 칩으로 표시합니다.
-        const meta = document.createElement("div");
-        meta.className = "work__meta";
-
+        info.append(heading);
         if (project.client) {
             const client = document.createElement("span");
-            client.className = "work__chip";
+            client.className = "work__client";
             client.textContent = project.client;
-            meta.append(client);
+            info.append(client);
         }
 
-        if (project.category) {
-            const category = document.createElement("span");
-            category.className = "work__chip";
-            category.textContent = project.category;
-            meta.append(category);
-        }
-
-        info.append(identity, meta);
         card.append(visual, info);
         return card;
     }
@@ -192,20 +195,96 @@ function initArchive(openDetail) {
 function initProjectDetail() {
     const dialog = document.getElementById("projectDetail");
     const title = document.getElementById("detailTitle");
+    const category = document.getElementById("detailCategory");
+    const meta = document.getElementById("detailMeta");
+    const description = document.getElementById("detailDescription");
     const close = document.getElementById("detailClose");
+    const expand = document.getElementById("detailExpand");
     const scrollArea = document.getElementById("detailScroll");
     const gallery = document.getElementById("detailImages");
     let trigger = null;
+    let closeTimer;
 
-    close.addEventListener("click", () => dialog.close());
+    function setExpanded(value) {
+        dialog.classList.toggle("is-expanded", value);
+        expand.setAttribute("aria-pressed", String(value));
+        expand.setAttribute("aria-label", value ? "기본 패널 크기로 복원" : "전체 화면 확대");
+    }
 
-    // ESC 닫기(기본 dialog 동작)도 같은 정리 절차를 사용합니다.
+    expand.addEventListener("click", () => setExpanded(!dialog.classList.contains("is-expanded")));
+
+    function closeDetail() {
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            dialog.close();
+            return;
+        }
+        dialog.classList.add("is-closing");
+        closeTimer = window.setTimeout(() => {
+            if (dialog.open) dialog.close();
+        }, 320);
+    }
+
+    close.addEventListener("click", closeDetail);
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeDetail();
+    });
+
     dialog.addEventListener("close", () => {
+        window.clearTimeout(closeTimer);
+        dialog.classList.remove("is-closing");
+        setExpanded(false);
         document.documentElement.classList.remove("is-detail-open");
+        document.documentElement.style.removeProperty("--archive-scrollbar-width");
         gallery.replaceChildren();
         trigger?.focus({ preventScroll: true });
         trigger = null;
     });
+
+    function safeWebsite(value) {
+        try {
+            const url = new URL(String(value || "").trim());
+            return ["http:", "https:"].includes(url.protocol) ? url : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function renderMetadata(project) {
+        category.hidden = !project.category;
+        category.textContent = categoryLabel(project.category);
+        meta.replaceChildren();
+
+        function addRow(label, value, link = null) {
+            if (value === null || value === undefined || !String(value).trim()) return;
+            const row = document.createElement("div");
+            const term = document.createElement("dt");
+            const definition = document.createElement("dd");
+            term.textContent = label;
+            if (link) {
+                const anchor = document.createElement("a");
+                anchor.href = link.href;
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+                anchor.textContent = link.hostname + " ↗";
+                definition.append(anchor);
+            } else {
+                definition.textContent = String(value);
+            }
+            row.append(term, definition);
+            meta.append(row);
+        }
+
+        addRow("Client", project.client);
+        addRow("Year", project.year);
+        addRow("Role", project.role);
+        const website = safeWebsite(project.url ?? project.website);
+        if (website) addRow("Website", website.href, website);
+        meta.hidden = !meta.children.length;
+        description.textContent = typeof project.description === "string" ? project.description.trim() : "";
+        description.hidden = !description.textContent;
+    }
 
     function createMessage(message) {
         const text = document.createElement("p");
@@ -219,6 +298,8 @@ function initProjectDetail() {
 
         trigger = button;
         title.textContent = project.title;
+        renderMetadata(project);
+        setExpanded(false);
         gallery.replaceChildren();
 
         const images = Array.isArray(project.images)
@@ -244,6 +325,8 @@ function initProjectDetail() {
             });
         }
 
+        const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        document.documentElement.style.setProperty("--archive-scrollbar-width", scrollbarWidth + "px");
         document.documentElement.classList.add("is-detail-open");
         dialog.showModal();
         scrollArea.scrollTop = 0;

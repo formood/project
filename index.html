@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/common.css">
-    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/index.css?v=gallery-2">
     <script src="./js/common.js" defer></script>
     <script src="./data/projects.js" defer></script>
-    <script src="./js/index.js" defer></script>
+    <script src="./js/index.js?v=gallery-2" defer></script>
 </head>
 <body class="archive-page" onkeydown="if(event.key === 'F12' || (event.ctrlKey && event.shiftKey && ['I','J','C'].includes(event.key.toUpperCase())) || (event.ctrlKey && event.key.toLowerCase() === 'u')) return false;">
 
@@ -35,32 +35,25 @@
          Projects
     ======================================== -->
     <main class="works" id="home">
-        <section class="works__intro" aria-label="포트폴리오 소개">
-            <h1 id="archiveTitle">Projects</h1>
-            <p id="archiveDescription">아이디어를 구체화하고, 경험을 설계합니다.<br>다양한 프로젝트의 과정과 결과를 담았습니다.</p>
+        <h1 class="blind">프로젝트</h1>
+        <nav class="works__navigation" aria-label="프로젝트 카테고리">
+            <div class="works__filters" id="categoryFilters" aria-label="카테고리 필터"></div>
+        </nav>
+
+        <section class="works__content" aria-label="프로젝트 목록">
+            <div class="works__controls">
+                <p id="projectCount" role="status" aria-live="polite">프로젝트를 불러오는 중입니다.</p>
+                <select id="projectSort" aria-label="프로젝트 정렬">
+                    <option value="newest">최신 등록순</option>
+                    <option value="oldest">오래된 등록순</option>
+                    <option value="name">이름순</option>
+                </select>
+            </div>
+
+            <div class="works__grid" id="workGrid"></div>
+            <div class="works__empty" id="emptyState" hidden></div>
+            <noscript>프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</noscript>
         </section>
-
-        <div class="works__layout">
-            <aside class="works__sidebar" aria-label="카테고리">
-                <h2 class="works__sidebar-title">Categories</h2>
-                <div class="works__filters" id="categoryFilters" aria-label="카테고리 필터"></div>
-            </aside>
-
-            <section class="works__content" aria-label="프로젝트 목록">
-                <div class="works__controls">
-                    <p id="projectCount" role="status" aria-live="polite">프로젝트를 불러오는 중입니다.</p>
-                    <select id="projectSort" aria-label="프로젝트 정렬">
-                        <option value="newest">최신 등록순</option>
-                        <option value="oldest">오래된 등록순</option>
-                        <option value="name">이름순</option>
-                    </select>
-                </div>
-
-                <div class="works__grid" id="workGrid"></div>
-                <div class="works__empty" id="emptyState" hidden></div>
-                <noscript>프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</noscript>
-            </section>
-        </div>
     </main>
 
     <!-- ========================================
@@ -83,14 +76,27 @@
     ======================================== -->
     <dialog class="project-detail" id="projectDetail" aria-labelledby="detailTitle">
         <header class="project-detail__header">
-            <h2 id="detailTitle"></h2>
-            <button class="project-detail__close" id="detailClose" type="button" aria-label="프로젝트 상세 닫기" autofocus>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <button class="project-detail__action project-detail__expand" id="detailExpand" type="button" aria-label="전체 화면 확대" aria-pressed="false">
+                <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
+                </svg>
+                <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m16 0h-4v4"/>
+                </svg>
+            </button>
+            <button class="project-detail__action" id="detailClose" type="button" aria-label="프로젝트 상세 닫기" autofocus>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <path d="m5 5 14 14M19 5 5 19"/>
                 </svg>
             </button>
         </header>
-        <div class="project-detail__scroll" id="detailScroll" tabindex="0" aria-label="프로젝트 상세 이미지">
+        <div class="project-detail__scroll" id="detailScroll" tabindex="0" aria-label="프로젝트 상세 내용">
+            <section class="project-detail__intro">
+                <h2 id="detailTitle"></h2>
+                <span class="project-detail__category" id="detailCategory" hidden></span>
+                <dl class="project-detail__meta" id="detailMeta" hidden></dl>
+                <p class="project-detail__description" id="detailDescription" hidden></p>
+            </section>
             <div class="project-detail__images" id="detailImages"></div>
         </div>
     </dialog>

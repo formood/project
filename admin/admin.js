@@ -206,7 +206,7 @@
         const select = $("category");
         select.replaceChildren();
         select.append(new Option("카테고리 선택", ""));
-        const categories = new Set(projects.map((p) => p.category).filter(Boolean));
+        const categories = new Set(["플랫폼·서비스", "웹사이트", "편집 디자인", "AI 이미지 생성", ...projects.map((p) => p.category).filter(Boolean)]);
         if (selected) categories.add(selected);
         for (const category of categories) select.append(new Option(category, category));
         select.append(new Option("+ 새 카테고리 추가", NEW_CATEGORY));
@@ -273,6 +273,10 @@
         $("title").value = draft.title || "";
         $("client").value = draft.client || "";
         renderCategories(draft.category);
+        $("year").value = draft.year ?? "";
+        $("role").value = draft.role || "";
+        $("website").value = draft.url ?? draft.website ?? "";
+        $("description").value = draft.description || "";
         $("confidential").checked = draft.confidential === true;
         $("thumbnailFile").value = "";
         $("detailFiles").value = "";
@@ -291,6 +295,10 @@
             client: $("client").value,
             category: $("category").value,
             newCategory: $("category").value === NEW_CATEGORY ? $("newCategory").value : "",
+            year: $("year").value,
+            role: $("role").value,
+            website: $("website").value,
+            description: $("description").value,
             confidential: $("confidential").checked,
             image: draft.image || "",
             images: draft.images
@@ -408,12 +416,27 @@
         const category = ($("category").value === NEW_CATEGORY ? $("newCategory").value : $("category").value).trim();
         const customer = $("client").value.trim();
         const confidential = $("confidential").checked;
+        const yearText = $("year").value.trim();
+        const year = /^\d{4}$/.test(yearText) ? Number(yearText) : yearText || null;
+        const role = $("role").value.trim();
+        const url = $("website").value.trim();
+        const description = $("description").value.trim();
+
+        if (url) {
+            try {
+                if (!["http:", "https:"].includes(new URL(url).protocol)) throw new Error();
+            } catch {
+                setError("projectError", "홈페이지 URL은 http:// 또는 https://로 시작하는 주소를 입력해 주세요.");
+                return;
+            }
+        }
+
         if (!title || !customer || !category || category === NEW_CATEGORY) { setError("projectError", "프로젝트명, 클라이언트, 카테고리를 입력해 주세요."); return; }
         if (confidential && draft.images.some((path) => pending.has(path))) {
             setError("projectError", "대외비 프로젝트에는 새로운 상세 이미지를 등록할 수 없습니다. 업로드한 상세 이미지를 제거해 주세요.");
             return;
         }
-        Object.assign(draft, { title, client: customer, category, confidential });
+        Object.assign(draft, { title, client: customer, category, year, role, url, description, confidential });
         const index = projects.findIndex((p) => p.id === editingId);
         if (index === -1) projects.push(draft);
         else projects[index] = draft;

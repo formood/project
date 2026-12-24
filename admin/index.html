@@ -7,9 +7,9 @@
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <title>Portfolio Manager</title>
-    <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="./admin.css?v=gallery-2">
     <script src="./github.js" defer></script>
-    <script src="./admin.js" defer></script>
+    <script src="./admin.js?v=gallery-2" defer></script>
 </head>
 <body>
     <!-- 관리자 본문: 인증이 완료된 후에만 표시 -->
@@ -81,6 +81,24 @@
                     <select id="category" required></select>
                     <input id="newCategory" placeholder="새 카테고리명 입력" hidden>
                 </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label for="year">작업 연도 <span class="optional">(선택)</span></label>
+                    <input id="year" type="text" inputmode="numeric" maxlength="20" placeholder="예: 2026">
+                </div>
+                <div class="field">
+                    <label for="role">담당 업무 <span class="optional">(선택)</span></label>
+                    <input id="role" placeholder="예: UI/UX Design">
+                </div>
+            </div>
+            <div class="field">
+                <label for="website">홈페이지 URL <span class="optional">(선택)</span></label>
+                <input id="website" type="url" placeholder="https://" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="description">프로젝트 소개 <span class="optional">(선택)</span></label>
+                <textarea id="description" rows="4" placeholder="프로젝트의 주요 내용과 작업 범위를 작성해 주세요."></textarea>
             </div>
             <div class="field">
                 <label for="thumbnailFile">썸네일 <span class="optional">(선택)</span></label>
