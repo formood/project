@@ -39,8 +39,21 @@ window.PORTFOLIO_PROJECTS = [
         "category": "편집 디자인",
         "image": "./assets/image/inis-thumb.png",
         "year": 2026,
-        "images": [],
-        "order": 30
+        "images": [
+            "./assets/image/projects/inis/8bc19296-45a7-40eb-b2e8-dd786891dd76.png",
+            "./assets/image/projects/inis/84194dc7-ca6a-4845-a376-d6a1595f6372.png",
+            "./assets/image/projects/inis/83c20444-98de-4de7-9da9-6c426b95dec2.png",
+            "./assets/image/projects/inis/6a980034-ad5d-46d3-8ae1-307f58ffa77a.png",
+            "./assets/image/projects/inis/017af3c4-aaeb-4bee-a5f3-fd62da5aba5f.png",
+            "./assets/image/projects/inis/3ed8c707-4d59-4152-9f32-fa2cdce71d62.png",
+            "./assets/image/projects/inis/64810d4e-3392-47d2-b94f-51209b59a788.png",
+            "./assets/image/projects/inis/8ee0a85a-fd69-42d1-b689-038b6827e12b.png",
+            "./assets/image/projects/inis/d9c78017-43f5-41a0-8268-317ead6d0eb1.png",
+            "./assets/image/projects/inis/7c3699d5-3bd6-4223-9a82-8fd809c7b8fd.png",
+            "./assets/image/projects/inis/6d893f8c-181b-498c-8767-586201a684c4.png"
+        ],
+        "order": 30,
+        "confidential": false
     },
     {
         "id": "korfin",
@@ -54,6 +67,28 @@ window.PORTFOLIO_PROJECTS = [
         "order": 40
     },
     {
+        "id": "project-22004858-a213-478d-a96d-c8a915373d46",
+        "title": "더블티 ERP 솔루션 구축",
+        "client": "더블티",
+        "category": "플랫폼·서비스",
+        "description": "",
+        "image": "",
+        "images": [],
+        "confidential": false,
+        "order": 50
+    },
+    {
+        "id": "project-296c0f3d-60bc-4666-b258-b82659aa2d2a",
+        "title": "ESG 공급망 데이터 관리 시스템 구축",
+        "client": "TFM",
+        "category": "플랫폼·서비스",
+        "description": "",
+        "image": "",
+        "images": [],
+        "confidential": false,
+        "order": 60
+    },
+    {
         "id": "gongsil",
         "title": "공실투데이 프롭테크 플랫폼 구축",
         "client": "프롭라인",
@@ -63,6 +98,19 @@ window.PORTFOLIO_PROJECTS = [
         "confidential": false,
         "year": 2024,
         "images": [],
-        "order": 50
+        "order": 70
+    },
+    {
+        "id": "project-471ff62d-78f2-46fe-a9ce-54b8ea3b8d07",
+        "title": "인천백병원 홈페이지 메인 디자인",
+        "client": "리모플러스",
+        "category": "웹사이트",
+        "description": "",
+        "image": "",
+        "images": [
+            "./assets/image/projects/project-471ff62d-78f2-46fe-a9ce-54b8ea3b8d07/ef690c13-2458-486f-8491-432f79b68fe5.png"
+        ],
+        "confidential": false,
+        "order": 80
     }
 ];
