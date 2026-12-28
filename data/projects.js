@@ -18,7 +18,8 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/bf1214a0-05ac-44bc-85f9-de8fa0f0503a.png",
             "./assets/image/projects/gongsil/71049b34-bdfb-4f52-a78f-9e742f161c16.png",
             "./assets/image/projects/gongsil/554e6e79-6800-40b5-94dd-6b4134548380.png",
-            "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png"
+            "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
+            "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
         "order": 10,
         "role": "",
