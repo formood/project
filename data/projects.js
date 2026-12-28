@@ -5,6 +5,20 @@
 
 window.PORTFOLIO_PROJECTS = [
     {
+        "id": "project-7431d761-d1a5-4b78-9173-f5ea9e173b5c",
+        "title": "방과후드림",
+        "client": "교육부",
+        "category": "플랫폼·서비스",
+        "description": "",
+        "image": "./assets/image/projects/project-7431d761-d1a5-4b78-9173-f5ea9e173b5c/1cbf38ab-4cd5-431a-93db-1178954adb66.png",
+        "images": [],
+        "confidential": true,
+        "year": 2026,
+        "role": "",
+        "url": "",
+        "order": 10
+    },
+    {
         "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
         "title": "한국핀테크산업협회",
         "client": "한국핀테크산업협회",
@@ -23,7 +37,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 10
+        "order": 20
     },
     {
         "id": "gongsil",
@@ -42,7 +56,7 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
             "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
-        "order": 20,
+        "order": 30,
         "role": "",
         "url": ""
     }
