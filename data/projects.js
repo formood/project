@@ -46,7 +46,7 @@ window.PORTFOLIO_PROJECTS = [
         "client": "리모플러스",
         "category": "웹사이트",
         "description": "",
-        "image": "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/0b37bab1-07ba-4140-958a-860030ed8be2.png",
+        "image": "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/830fbede-d0a7-4f90-8032-33fbe78b85cd.png",
         "images": [
             "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/30673f21-2333-4a04-a1ca-50130ca9919e.png",
             "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/83e6a8f0-0272-4c19-94f4-604664109c46.png",
