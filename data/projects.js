@@ -10,7 +10,7 @@ window.PORTFOLIO_PROJECTS = [
         "client": "한국핀테크산업협회",
         "category": "웹사이트",
         "description": "",
-        "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/49759431-db0e-4e0e-a04c-9b0140c939c7.png",
+        "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/e9f276ed-63ff-453d-b941-82fb60bcadb7.png",
         "images": [],
         "confidential": false,
         "year": 2026,
