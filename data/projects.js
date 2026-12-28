@@ -6,11 +6,11 @@
 window.PORTFOLIO_PROJECTS = [
     {
         "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
-        "title": "한국핀테크산업협회 홈페이지 리뉴얼",
+        "title": "한국핀테크산업협회",
         "client": "한국핀테크산업협회",
         "category": "웹사이트",
         "description": "",
-        "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/e9f276ed-63ff-453d-b941-82fb60bcadb7.png",
+        "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/6ca4e21c-8f2f-44e2-9cd5-b7c728b87588.png",
         "images": [],
         "confidential": false,
         "year": 2026,
