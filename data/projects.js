@@ -5,6 +5,20 @@
 
 window.PORTFOLIO_PROJECTS = [
     {
+        "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
+        "title": "한국핀테크사업협회",
+        "client": "한국핀테크산업협",
+        "category": "웹사이트",
+        "description": "",
+        "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/49759431-db0e-4e0e-a04c-9b0140c939c7.png",
+        "images": [],
+        "confidential": false,
+        "year": 2026,
+        "role": "UI/UX Design",
+        "url": "",
+        "order": 10
+    },
+    {
         "id": "gongsil",
         "title": "공실투데이",
         "client": "프롭라인",
@@ -21,7 +35,7 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
             "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
-        "order": 10,
+        "order": 20,
         "role": "",
         "url": ""
     }
