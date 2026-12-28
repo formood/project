@@ -111,7 +111,9 @@ window.PORTFOLIO_PROJECTS = [
         "image": "./assets/image/projects/gongsil/a42c5492-4352-48a5-9daa-026364a4629c.png",
         "confidential": false,
         "year": 2024,
-        "images": [],
+        "images": [
+            "./assets/image/projects/gongsil/302a85f7-e07a-4c63-8ebd-b6271b0d0e8a.png"
+        ],
         "order": 70,
         "role": "",
         "url": ""
