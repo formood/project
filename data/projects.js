@@ -41,6 +41,25 @@ window.PORTFOLIO_PROJECTS = [
         "order": 20
     },
     {
+        "id": "project-4d17ddb2-a921-436d-951e-fc04c27f906b",
+        "title": "인천백병원",
+        "client": "리모플러스",
+        "category": "웹사이트",
+        "description": "",
+        "image": "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/0b37bab1-07ba-4140-958a-860030ed8be2.png",
+        "images": [
+            "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/30673f21-2333-4a04-a1ca-50130ca9919e.png",
+            "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/83e6a8f0-0272-4c19-94f4-604664109c46.png",
+            "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/b970a753-01a6-4013-a826-3c99e1d6990b.png",
+            "./assets/image/projects/project-4d17ddb2-a921-436d-951e-fc04c27f906b/cfd60412-860b-4125-84a6-af4bbc1ad96a.png"
+        ],
+        "confidential": false,
+        "year": 2025,
+        "role": "",
+        "url": "",
+        "order": 30
+    },
+    {
         "id": "gongsil",
         "title": "공실투데이",
         "client": "프롭라인",
@@ -57,7 +76,7 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
             "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
-        "order": 30,
+        "order": 40,
         "role": "",
         "url": ""
     }
