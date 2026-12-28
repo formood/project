@@ -104,18 +104,18 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         "id": "gongsil",
-        "title": "공실투데이 프롭테크 플랫폼 구축",
+        "title": "공실투데이",
         "client": "프롭라인",
         "description": "",
         "category": "플랫폼·서비스",
         "image": "./assets/image/projects/gongsil/cefe8ee1-a14d-4bed-b1e7-ab82a1cfe23f.png",
         "confidential": false,
-        "year": 2024,
+        "year": 2023,
         "images": [
             "./assets/image/projects/gongsil/45001936-580e-4ab4-8810-b4cf59761b35.png",
             "./assets/image/projects/gongsil/bf1214a0-05ac-44bc-85f9-de8fa0f0503a.png",
             "./assets/image/projects/gongsil/71049b34-bdfb-4f52-a78f-9e742f161c16.png",
-            "./assets/image/projects/gongsil/e3a28093-a26e-4aea-ba6c-db2bda0f8083.png",
+            "./assets/image/projects/gongsil/554e6e79-6800-40b5-94dd-6b4134548380.png",
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png"
         ],
         "order": 70,
