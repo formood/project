@@ -29,6 +29,7 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/f6c08a9f-74d8-4a3c-94b5-eb94f61ae285.png",
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/155c3c0b-942a-4f04-a4c1-440c8908b286.png",
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/bafcc60a-c7d3-47c6-86cb-a11eccddba16.png",
+            "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/fd5e4db8-d42c-4a83-9576-d54f3fa75955.png",
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/e4d7aaf2-78d7-4029-b9fe-781be1737e54.png",
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/1f34075a-ce2f-493d-81fc-011a9a3db1c0.png",
             "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/28287245-9f51-42af-a4d9-1b01fbf0be62.png"
