@@ -14,7 +14,7 @@ window.PORTFOLIO_PROJECTS = [
         "images": [],
         "confidential": false,
         "year": 2026,
-        "role": "UI/UX Design",
+        "role": "",
         "url": "",
         "order": 10
     },
