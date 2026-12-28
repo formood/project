@@ -6,8 +6,8 @@
 window.PORTFOLIO_PROJECTS = [
     {
         "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
-        "title": "한국핀테크사업협회",
-        "client": "한국핀테크산업협",
+        "title": "한국핀테크산업협회 홈페이지 리뉴얼",
+        "client": "한국핀테크산업협회",
         "category": "웹사이트",
         "description": "",
         "image": "./assets/image/projects/project-3459b867-3794-40a7-86ba-5022acb29f7a/49759431-db0e-4e0e-a04c-9b0140c939c7.png",
