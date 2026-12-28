@@ -112,9 +112,11 @@ window.PORTFOLIO_PROJECTS = [
         "confidential": false,
         "year": 2024,
         "images": [
-            "./assets/image/projects/gongsil/fa8a1172-2ed3-43b9-87e8-071124fd5eba.png",
-            "./assets/image/projects/gongsil/f2b20b39-b5a4-46bc-8a40-9c7528117ec1.png",
-            "./assets/image/projects/gongsil/c88a310c-9cd8-4dc2-87ed-b94a5a32d5a4.png"
+            "./assets/image/projects/gongsil/45001936-580e-4ab4-8810-b4cf59761b35.png",
+            "./assets/image/projects/gongsil/bf1214a0-05ac-44bc-85f9-de8fa0f0503a.png",
+            "./assets/image/projects/gongsil/71049b34-bdfb-4f52-a78f-9e742f161c16.png",
+            "./assets/image/projects/gongsil/e3a28093-a26e-4aea-ba6c-db2bda0f8083.png",
+            "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png"
         ],
         "order": 70,
         "role": "",
