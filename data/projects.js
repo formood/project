@@ -5,6 +5,20 @@
 
 window.PORTFOLIO_PROJECTS = [
     {
+        "id": "project-fdbf360b-efa7-4980-917c-33c125e919ba",
+        "title": "아이엔아이소프트",
+        "client": "아이엔아이소프트",
+        "category": "편집 디자인",
+        "description": "",
+        "image": "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/f202d0fc-6799-4f1a-9296-06d673dfc6d8.png",
+        "images": [],
+        "confidential": false,
+        "year": 2026,
+        "role": "",
+        "url": "",
+        "order": 10
+    },
+    {
         "id": "project-7431d761-d1a5-4b78-9173-f5ea9e173b5c",
         "title": "방과후드림",
         "client": "교육부",
@@ -16,7 +30,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 10
+        "order": 20
     },
     {
         "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
@@ -38,7 +52,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 20
+        "order": 30
     },
     {
         "id": "project-4d17ddb2-a921-436d-951e-fc04c27f906b",
@@ -57,7 +71,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2025,
         "role": "",
         "url": "",
-        "order": 30
+        "order": 40
     },
     {
         "id": "gongsil",
@@ -76,7 +90,7 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
             "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
-        "order": 40,
+        "order": 50,
         "role": "",
         "url": ""
     }
