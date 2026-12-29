@@ -31,6 +31,7 @@
     let editorInitial = "";
     let dirty = false;
     let publishing = false;
+    let optimizing = false;
 
     function element(tag, className, value) {
         const el = document.createElement(tag);
@@ -92,12 +93,12 @@
         return "project-" + crypto.randomUUID();
     }
 
-    function stageImage(file, id) {
+    function stageImage(file, id, optimization = null) {
         if (!file || !allowedImages[file.type]) throw new Error("PNG, JPG, WebP, GIF, AVIF 이미지 파일만 등록할 수 있습니다.");
         if (file.size > 20 * 1024 * 1024) throw new Error("이미지는 한 장당 20MB 이하로 등록해 주세요.");
         const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 100) || "project";
         const path = "./assets/image/projects/" + safeId + "/" + crypto.randomUUID() + "." + allowedImages[file.type];
-        pending.set(path, { file, url: URL.createObjectURL(file) });
+        pending.set(path, { file, optimization, url: URL.createObjectURL(file) });
         return path;
     }
 
@@ -123,14 +124,14 @@
     function attachDrag(handle, row, index, type, callback) {
         handle.draggable = true;
         handle.addEventListener("dragstart", (event) => {
-            if (publishing) { event.preventDefault(); return; }
+            if (publishing || optimizing) { event.preventDefault(); return; }
             event.dataTransfer.setData("text/plain", type + ":" + index);
             event.dataTransfer.effectAllowed = "move";
             row.classList.add("is-dragging");
         });
         handle.addEventListener("dragend", () => row.classList.remove("is-dragging"));
         row.addEventListener("dragover", (event) => {
-            if (publishing) return;
+            if (publishing || optimizing) return;
             event.preventDefault();
             event.dataTransfer.dropEffect = "move";
             row.classList.add("is-drop");
@@ -140,7 +141,7 @@
             event.preventDefault();
             row.classList.remove("is-drop");
             const data = event.dataTransfer.getData("text/plain");
-            if (!data.startsWith(type + ":") || publishing) return;
+            if (!data.startsWith(type + ":") || publishing || optimizing) return;
             const from = Number(data.slice(type.length + 1));
             if (Number.isInteger(from)) callback(from, index);
         });
@@ -150,13 +151,40 @@
        List / Project Actions
     ======================================== */
 
+    function createVisibility(project) {
+        const control = element("div", "visibility-control");
+        const state = element("span", "visibility-label", project.visible === false ? "미노출" : "노출");
+        const label = element("label", "switch");
+        const checkbox = element("input");
+        checkbox.type = "checkbox";
+        checkbox.setAttribute("role", "switch");
+        checkbox.setAttribute("aria-label", project.title + " 노출 여부");
+        checkbox.checked = project.visible !== false;
+        checkbox.disabled = publishing || optimizing;
+        checkbox.addEventListener("change", async () => {
+            if (publishing || optimizing) return;
+            const hadUnsaved = dirty;
+            project.visible = checkbox.checked;
+            markDirty();
+            renderList();
+            // If edits are already staged, do not silently publish them.
+            if (!hadUnsaved) await publishChanges(false);
+            else status("노출 설정을 변경했습니다. 기존 변경사항과 함께 저장 및 게시해 주세요.");
+        });
+        label.append(checkbox, element("span"));
+        control.append(state, label);
+        return control;
+    }
+
     function renderList() {
         projectList.replaceChildren();
-        $("projectCount").textContent = projects.length + "개 프로젝트";
+        const shown = projects.filter((project) => project.visible !== false).length;
+        $("projectCount").textContent = "전체 " + projects.length + "개 · 노출 " + shown + "개 · 미노출 " + (projects.length - shown) + "개";
         $("empty").hidden = projects.length > 0;
 
         projects.forEach((project, index) => {
             const row = element("article", "project-row");
+            row.classList.toggle("is-hidden", project.visible === false);
             const handle = element("span", "drag-handle", "⠿");
             handle.title = "드래그하여 순서 변경";
             handle.setAttribute("aria-hidden", "true");
@@ -172,10 +200,11 @@
 
             const actions = element("div", "row-actions");
             actions.append(
-                makeButton("위로 이동", "↑", () => moveProject(index, index - 1), index === 0 || publishing),
-                makeButton("아래로 이동", "↓", () => moveProject(index, index + 1), index === projects.length - 1 || publishing),
-                makeButton("수정", "edit", () => openEditor(project.id), publishing),
-                makeButton("삭제", "remove", () => deleteProject(project.id), publishing)
+                createVisibility(project),
+                makeButton("위로 이동", "↑", () => moveProject(index, index - 1), index === 0 || publishing || optimizing),
+                makeButton("아래로 이동", "↓", () => moveProject(index, index + 1), index === projects.length - 1 || publishing || optimizing),
+                makeButton("수정", "edit", () => openEditor(project.id), publishing || optimizing),
+                makeButton("삭제", "remove", () => deleteProject(project.id), publishing || optimizing)
             );
             row.append(handle, thumb, info, actions);
             projectList.append(row);
@@ -183,13 +212,13 @@
     }
 
     function moveProject(from, to) {
-        if (publishing || !move(projects, from, to)) return;
+        if (publishing || optimizing || !move(projects, from, to)) return;
         markDirty();
         renderList();
     }
 
     function deleteProject(id) {
-        if (publishing) return;
+        if (publishing || optimizing) return;
         const project = projects.find((p) => p.id === id);
         if (!project || !confirm(project.title + " 프로젝트를 목록에서 삭제할까요? 저장 및 게시 후 반영됩니다. 기존 이미지 파일은 삭제되지 않습니다.")) return;
         projects = projects.filter((p) => p.id !== id);
@@ -216,10 +245,25 @@
         $("newCategory").value = "";
     }
 
+    function formatSize(bytes) {
+        return bytes >= 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(1) + "MB" : Math.max(1, Math.round(bytes / 1024)) + "KB";
+    }
+
+    function optimizationMessage(path) {
+        const item = pending.get(path);
+        const result = item?.optimization;
+        if (!result) return "";
+        if (result.mode === "original") return formatSize(item.file.size) + " · " + result.reason;
+        return result.width + " × " + result.height + " · " + formatSize(result.originalSize) + " → " + formatSize(item.file.size) + " · " + (result.mode === "lossless" ? "무손실 WebP" : "WebP 95%");
+    }
+
     function renderThumbnail() {
         preview($("thumbnailPreview"), draft.image);
         $("thumbnailLabel").textContent = draft.image ? "썸네일 변경" : "썸네일 업로드";
         $("removeThumbnail").hidden = !draft.image;
+        const message = optimizationMessage(draft.image);
+        $("thumbnailOptimization").textContent = message;
+        $("thumbnailOptimization").hidden = !message;
     }
 
     function renderDetails() {
@@ -247,6 +291,8 @@
                 makeButton("다음 위치로 이동", "→", () => moveDetail(index, index + 1), index === draft.images.length - 1)
             );
             card.append(top, image, controls);
+            const message = optimizationMessage(path);
+            if (message) card.append(element("p", "image-optimization muted", message));
             detailList.append(card);
         });
     }
@@ -262,12 +308,12 @@
     }
 
     function openEditor(id = null) {
-        if (publishing) return;
+        if (publishing || optimizing) return;
         editingId = id;
         const existing = projects.find((p) => p.id === id);
         draft = existing
             ? { ...existing, images: Array.isArray(existing.images) ? existing.images.filter((v) => typeof v === "string") : [] }
-            : { id: newId(), title: "", client: "", category: "", description: "", image: "", images: [], confidential: false };
+            : { id: newId(), title: "", client: "", category: "", description: "", image: "", images: [], confidential: false, visible: true };
         $("editTitle").textContent = existing ? "프로젝트 수정" : "프로젝트 등록";
         $("applyProject").textContent = existing ? "수정하기" : "등록하기";
         $("title").value = draft.title || "";
@@ -306,7 +352,7 @@
     }
 
     function requestCloseEditor() {
-        if (!draft) return;
+        if (!draft || optimizing) return;
         if (editorSnapshot() !== editorInitial) {
             if (!discardDialog.open) discardDialog.showModal();
             return;
@@ -322,27 +368,107 @@
         pruneUploads();
     }
 
-    function chooseThumbnail(file) {
-        if (!draft || !file) return;
+    function setEditorBusy(value, message = "") {
+        optimizing = value;
+        for (const id of ["thumbnailZone", "thumbnailFile", "removeThumbnail", "applyProject", "closeProject", "cancelProject", "confidential"]) {
+            $(id).disabled = value;
+        }
+        detailList.inert = value;
+        $("imageProgress").textContent = message;
+        $("imageProgress").hidden = !value;
+        syncConfidential();
+        if (value) {
+            $("detailAdd").disabled = true;
+            $("detailFiles").disabled = true;
+        }
+    }
+
+    async function chooseThumbnail(file) {
+        if (!draft || !file || optimizing) return;
+        setEditorBusy(true, "썸네일 최적화 중…");
         try {
-            draft.image = stageImage(file, draft.id);
+            if (!allowedImages[file.type] || file.size > 20 * 1024 * 1024) throw new Error("20MB 이하의 PNG, JPG, WebP, GIF, AVIF 이미지만 등록해 주세요.");
+            const result = await window.PortfolioImages.optimize(file, "thumbnail");
+            draft.image = stageImage(result.file, draft.id, result);
             pruneUploads();
             renderThumbnail();
             setError("projectError", "");
         } catch (error) { setError("projectError", error.message); }
+        finally { setEditorBusy(false); }
     }
 
-    function addDetailFiles(files) {
-        if (!draft || $("confidential").checked) return;
+    async function addDetailFiles(files) {
+        if (!draft || optimizing || $("confidential").checked) return;
+        const selected = Array.from(files);
+        if (!selected.length) return;
+        setEditorBusy(true, "상세 이미지 최적화 중…");
         try {
-            // 유효하지 않은 파일이 포함되면 배열을 바꾸지 않습니다.
-            for (const file of files) {
+            for (const file of selected) {
                 if (!allowedImages[file.type] || file.size > 20 * 1024 * 1024) throw new Error("20MB 이하의 PNG, JPG, WebP, GIF, AVIF 이미지만 등록해 주세요.");
             }
-            draft.images.push(...Array.from(files, (file) => stageImage(file, draft.id)));
+            const paths = [];
+            for (const [index, file] of selected.entries()) {
+                $("imageProgress").textContent = "상세 이미지 최적화 중 " + (index + 1) + "/" + selected.length;
+                const result = await window.PortfolioImages.optimize(file, "detail");
+                paths.push(stageImage(result.file, draft.id, result));
+            }
+            draft.images.push(...paths);
             renderDetails();
             setError("projectError", "");
-        } catch (error) { setError("projectError", error.message); }
+        } catch (error) { pruneUploads(); setError("projectError", error.message); }
+        finally { setEditorBusy(false); }
+    }
+
+    /* Existing files: stage only smaller verified copies, preserve original paths on failure. */
+    async function optimizeExisting() {
+        if (!client || optimizing || publishing || draft) return;
+        if (!confirm("기존 PNG/JPG 이미지를 원본 해상도로 최적화할까요? 상세 이미지는 무손실이며, 원본 파일은 삭제하지 않습니다. 저장 및 게시 후 적용됩니다.")) return;
+        const tasks = [];
+        for (const project of projects) {
+            if (project.image) tasks.push({ project, kind: "thumbnail", path: project.image });
+            if (project.confidential !== true && Array.isArray(project.images)) {
+                project.images.forEach((path, index) => tasks.push({ project, kind: "detail", path, index }));
+            }
+        }
+        const candidates = tasks.filter(({ path }) => publicAssetPath(path) && /\.(png|jpe?g)$/i.test(path) && !pending.has(path));
+        if (!candidates.length) { status("최적화할 기존 PNG/JPG 이미지가 없습니다."); return; }
+        optimizing = true;
+        for (const id of ["addProject", "logout", "publish", "optimizeExisting"]) $(id).disabled = true;
+        renderList();
+        let changed = 0, saved = 0, failed = 0;
+        try {
+            for (const [index, item] of candidates.entries()) {
+                status("기존 이미지 최적화 중 " + (index + 1) + "/" + candidates.length);
+                try {
+                    const asset = publicAssetPath(item.path);
+                    const url = "https://raw.githubusercontent.com/" + Git.OWNER + "/" + Git.REPO + "/" + baseSha + "/" + asset.split("/").map(encodeURIComponent).join("/");
+                    const response = await fetch(url, { credentials: "omit" });
+                    if (!response.ok) throw new Error("Image fetch failed");
+                    const blob = await response.blob();
+                    if (blob.size > 20 * 1024 * 1024) { failed++; continue; }
+                    const mime = /\.png$/i.test(asset) ? "image/png" : "image/jpeg";
+                    const file = new File([blob], asset.split("/").pop(), { type: mime });
+                    const result = await window.PortfolioImages.optimize(file, item.kind);
+                    if (result.mode === "original") {
+                        if (/실패|미지원/.test(result.reason)) failed++;
+                        continue;
+                    }
+                    const path = stageImage(result.file, item.project.id, result);
+                    if (item.kind === "thumbnail") item.project.image = path;
+                    else item.project.images[item.index] = path;
+                    changed++;
+                    saved += file.size - result.file.size;
+                } catch { failed++; }
+            }
+        } finally {
+            optimizing = false;
+            if (changed) markDirty();
+            for (const id of ["addProject", "logout", "optimizeExisting"]) $(id).disabled = false;
+            $("publish").disabled = !dirty;
+            pruneUploads();
+            renderList();
+            status(changed + "개 최적화 · " + (saved ? formatSize(saved) : "0KB") + " 절감" + (failed ? " · " + failed + "개 원본 유지(실패/제한)" : "") + (changed ? " · 저장 및 게시해 주세요." : " · 기존 원본 유지"));
+        }
     }
 
     function acceptDrop(zone, onFiles) {
@@ -361,6 +487,7 @@
     }
 
     $("addProject").addEventListener("click", () => openEditor());
+    $("optimizeExisting").addEventListener("click", optimizeExisting);
     $("closeProject").addEventListener("click", requestCloseEditor);
     $("cancelProject").addEventListener("click", requestCloseEditor);
 
@@ -391,7 +518,7 @@
     $("confidential").addEventListener("change", syncConfidential);
     $("thumbnailZone").addEventListener("click", () => $("thumbnailFile").click());
     $("removeThumbnail").addEventListener("click", () => {
-        if (!draft) return;
+        if (!draft || optimizing) return;
         draft.image = "";
         pruneUploads();
         renderThumbnail();
@@ -411,7 +538,7 @@
 
     $("projectForm").addEventListener("submit", (event) => {
         event.preventDefault();
-        if (!draft) return;
+        if (!draft || optimizing) return;
         const title = $("title").value.trim();
         const category = ($("category").value === NEW_CATEGORY ? $("newCategory").value : $("category").value).trim();
         const customer = $("client").value.trim();
@@ -479,7 +606,7 @@
     });
 
     $("logout").addEventListener("click", () => {
-        if (publishing) return;
+        if (publishing || optimizing) return;
         if (dirty && !confirm("게시하지 않은 변경사항이 사라집니다. 로그아웃할까요?")) return;
         client = null;
         baseSha = "";
@@ -495,9 +622,11 @@
         $("token").focus();
     });
 
-    $("publish").addEventListener("click", async () => {
-        if (!client || !dirty || publishing) return;
-        if (!confirm("현재 프로젝트 목록과 등록된 이미지를 GitHub에 게시할까요?")) return;
+    $("publish").addEventListener("click", () => publishChanges(true));
+
+    async function publishChanges(askConfirmation) {
+        if (!client || !dirty || publishing || optimizing) return;
+        if (askConfirmation && !confirm("현재 프로젝트 목록과 등록된 이미지를 GitHub에 게시할까요?")) return;
         const files = new Map();
         for (const project of projects) {
             const paths = [project.image, ...(Array.isArray(project.images) ? project.images : [])];
@@ -511,6 +640,7 @@
         $("publish").disabled = true;
         $("addProject").disabled = true;
         $("logout").disabled = true;
+        $("optimizeExisting").disabled = true;
         renderList();
         status("저장 중");
         try {
@@ -526,12 +656,13 @@
             $("publish").disabled = !dirty;
             $("addProject").disabled = false;
             $("logout").disabled = false;
+            $("optimizeExisting").disabled = false;
             renderList();
         }
-    });
+    }
 
     window.addEventListener("beforeunload", (event) => {
-        if (dirty || publishing || draft) { event.preventDefault(); event.returnValue = ""; }
+        if (dirty || publishing || optimizing || draft) { event.preventDefault(); event.returnValue = ""; }
     });
 
     // 정적 페이지는 누구나 내려받을 수 있지만, 관리 목록과 쓰기 기능은 인증 후에만 사용합니다.

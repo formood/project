@@ -38,7 +38,8 @@ function initArchive(openDetail) {
 
     if (!grid) return;
 
-    const projects = window.PORTFOLIO_PROJECTS;
+    const allProjects = window.PORTFOLIO_PROJECTS;
+    const projects = Array.isArray(allProjects) ? allProjects.filter((project) => project.visible !== false) : allProjects;
     let activeCategory = "전체";
 
     // 일반 스크립트로 데이터를 읽어 웹 서버 없이도 목록을 표시합니다.
@@ -95,7 +96,7 @@ function initArchive(openDetail) {
 
         renderFilters();
         count.textContent = visible.length + "개 프로젝트";
-        grid.replaceChildren(...visible.map((project) => createCard(project)));
+        grid.replaceChildren(...visible.map((project, index) => createCard(project, index)));
         empty.hidden = visible.length > 0;
         empty.textContent = "조건에 맞는 프로젝트가 없습니다.";
     }
@@ -104,7 +105,7 @@ function initArchive(openDetail) {
        Project Card
     ======================================== */
 
-    function createCard(project) {
+    function createCard(project, index) {
         const isConfidential = project.confidential === true;
         const card = document.createElement("article");
         card.className = isConfidential ? "work work--confidential" : "work";
@@ -124,7 +125,8 @@ function initArchive(openDetail) {
         if (project.image) {
             const image = document.createElement("img");
             image.alt = project.title + " 프로젝트 썸네일";
-            image.loading = "lazy";
+            image.loading = index < 2 ? "eager" : "lazy";
+            if (index === 0) image.fetchPriority = "high";
             image.decoding = "async";
             image.draggable = false;
             image.addEventListener("error", () => {
@@ -294,7 +296,7 @@ function initProjectDetail() {
     }
 
     return function openDetail(project, button) {
-        if (dialog.open || project.confidential === true) return;
+        if (dialog.open || project.confidential === true || project.visible === false) return;
 
         trigger = button;
         title.textContent = project.title;

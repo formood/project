@@ -140,3 +140,22 @@ button:disabled { cursor: default; opacity: .42; }
     .savebar .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Project visibility / image optimization */
+.visibility-control { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; flex: none; }
+.visibility-label { font-size: 12px; color: var(--muted); min-width: 36px; text-align: right; }
+.visibility-control .switch { width: 36px; height: 22px; }
+.visibility-control .switch span::after { width: 16px; height: 16px; }
+.visibility-control .switch input:checked + span::after { transform: translateX(14px); }
+.visibility-control .switch input:disabled { cursor: default; }
+.visibility-control .switch input:disabled + span { opacity: .45; }
+.project-row.is-hidden .project-thumb { opacity: .5; }
+.project-row.is-hidden .project-name { color: var(--muted); }
+.image-optimization { font-size: 12px; overflow-wrap: anywhere; }
+.detail-card .image-optimization { padding: 5px 2px; font-size: 11px; }
+@media (max-width: 600px) {
+    .project-section > .section-head { flex-wrap: wrap; }
+    .section-actions { flex-wrap: wrap; }
+    .row-actions { flex-wrap: wrap; }
+    .visibility-control { margin-right: 4px; }
+}

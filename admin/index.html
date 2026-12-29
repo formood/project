@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <title>Portfolio Manager</title>
-    <link rel="stylesheet" href="./admin.css?v=gallery-2">
+    <link rel="stylesheet" href="./admin.css?v=visibility-webp-1">
     <script src="./github.js" defer></script>
-    <script src="./admin.js?v=gallery-2" defer></script>
+    <script src="./image-optimize.js?v=visibility-webp-1" defer></script>
+    <script src="./admin.js?v=visibility-webp-1" defer></script>
 </head>
 <body>
     <!-- 관리자 본문: 인증이 완료된 후에만 표시 -->
@@ -30,7 +31,10 @@
                     <h2>프로젝트 목록</h2>
                     <p id="projectCount" class="muted"></p>
                 </div>
-                <button class="button button--primary" id="addProject" type="button">+ 프로젝트 등록</button>
+                <div class="actions section-actions">
+                    <button class="button button--soft" id="optimizeExisting" type="button">이미지 최적화</button>
+                    <button class="button button--primary" id="addProject" type="button">+ 프로젝트 등록</button>
+                </div>
             </div>
             <div class="list" id="projectList"></div>
             <div class="empty" id="empty" hidden>등록된 프로젝트가 없습니다.</div>
@@ -108,6 +112,7 @@
                     <span id="thumbnailLabel">썸네일 업로드</span>
                     <small>이미지를 선택하거나 드래그해 주세요.</small>
                 </button>
+                <p id="thumbnailOptimization" class="image-optimization muted" aria-live="polite" hidden></p>
                 <button class="remove-thumbnail" id="removeThumbnail" type="button" hidden>썸네일 제거</button>
             </div>
             <div class="field">
@@ -118,6 +123,7 @@
                 <input id="detailFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple hidden>
                 <div class="detail-grid" id="detailList"></div>
                 <button class="button button--soft button--full" id="detailAdd" type="button">+ 상세 이미지 추가</button>
+                <p id="imageProgress" class="muted" role="status" hidden></p>
                 <small id="detailNote" class="muted">드래그하거나 화살표로 이미지 순서를 변경할 수 있어요.</small>
             </div>
             <div class="toggle-row">
