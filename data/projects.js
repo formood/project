@@ -14,8 +14,8 @@ window.PORTFOLIO_PROJECTS = [
         "images": [
             "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/88943abd-1553-4158-9fda-d4888c26bfd9.png",
             "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/ca62edc7-e13f-4e2a-bcde-3894fefcfe52.png",
-            "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/851d757d-b21f-4d4e-beec-cbcb0d883290.png",
-            "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/54b273e4-50b0-426e-a5a0-474d26eb3f28.png"
+            "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/afb05ed9-0520-4e19-a5a3-e1afbe245a95.png",
+            "./assets/image/projects/project-fdbf360b-efa7-4980-917c-33c125e919ba/c1239817-ba35-4e5d-8170-39344000b2c3.png"
         ],
         "confidential": false,
         "year": 2026,
