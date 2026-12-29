@@ -116,6 +116,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": null,
         "role": "",
         "url": "",
-        "order": 60
+        "order": 60,
+        "visible": false
     }
 ];
