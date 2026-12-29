@@ -109,7 +109,8 @@ window.PORTFOLIO_PROJECTS = [
         "images": [
             "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/b16aaa85-aa52-44b8-a469-fbef0d5ca10a.png",
             "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/ff733aa3-af37-4dfd-a498-6dbf13ad20d0.png",
-            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/79848780-7087-4d1b-ab01-d68a7b1d8853.png"
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/79848780-7087-4d1b-ab01-d68a7b1d8853.png",
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/cfd3e8ca-ec3b-4e77-8dbe-6626cb887eab.png"
         ],
         "confidential": false,
         "year": null,
