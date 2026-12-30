@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         "id": "project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65",
-        "title": "오니기리 — Texture Study",
+        "title": "오니기리 — Texture",
         "client": "개인 작업물",
         "category": "AI 이미지 생성",
         "description": "오니기리를 모티브로 다양한 소재와 질감의 시각적 표현을 탐구한 AI 이미지 생성 프로젝트입니다. 부드러운 섬유, 양모 펠트, 투명한 유리 등 서로 다른 물성을 적용하여 동일한 오브젝트가 소재에 따라 어떻게 다른 인상과 감성을 전달하는지 실험했습니다.",
