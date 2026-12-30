@@ -13,7 +13,7 @@ window.PORTFOLIO_PROJECTS = [
         "image": "",
         "images": [],
         "confidential": false,
-        "visible": false,
+        "visible": true,
         "year": 2026,
         "role": "",
         "url": "",
