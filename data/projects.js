@@ -10,7 +10,7 @@ window.PORTFOLIO_PROJECTS = [
         "client": "리모플러스",
         "category": "편집 디자인",
         "description": "",
-        "image": "",
+        "image": "./assets/image/projects/project-52266da5-8f61-4c4d-b8ea-dc246e98c2a3/09399ce4-b8bd-455a-afa7-bedad58f2719.webp",
         "images": [],
         "confidential": false,
         "visible": true,
