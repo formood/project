@@ -20,6 +20,26 @@ window.PORTFOLIO_PROJECTS = [
         "order": 10
     },
     {
+        "id": "project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65",
+        "title": "오니기리 — Texture Study",
+        "client": "개인 작업물",
+        "category": "AI 이미지 생성",
+        "description": "오니기리를 모티브로 다양한 소재와 질감의 시각적 표현을 탐구한 AI 이미지 생성 프로젝트입니다. 부드러운 섬유, 양모 펠트, 투명한 유리 등 서로 다른 물성을 적용하여 동일한 오브젝트가 소재에 따라 어떻게 다른 인상과 감성을 전달하는지 실험했습니다.",
+        "image": "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/0cb7bfab-c6d8-4191-b42d-3e8b024e1cb6.webp",
+        "images": [
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/b16aaa85-aa52-44b8-a469-fbef0d5ca10a.png",
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/ff733aa3-af37-4dfd-a498-6dbf13ad20d0.png",
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/79848780-7087-4d1b-ab01-d68a7b1d8853.png",
+            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/cfd3e8ca-ec3b-4e77-8dbe-6626cb887eab.png"
+        ],
+        "confidential": false,
+        "year": null,
+        "role": "",
+        "url": "",
+        "order": 20,
+        "visible": true
+    },
+    {
         "id": "project-fdbf360b-efa7-4980-917c-33c125e919ba",
         "title": "아이엔아이소프트",
         "client": "아이엔아이소프트",
@@ -36,7 +56,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 20
+        "order": 30
     },
     {
         "id": "project-7431d761-d1a5-4b78-9173-f5ea9e173b5c",
@@ -50,7 +70,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 30
+        "order": 40
     },
     {
         "id": "project-3459b867-3794-40a7-86ba-5022acb29f7a",
@@ -72,7 +92,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2026,
         "role": "",
         "url": "",
-        "order": 40
+        "order": 50
     },
     {
         "id": "project-4d17ddb2-a921-436d-951e-fc04c27f906b",
@@ -91,7 +111,7 @@ window.PORTFOLIO_PROJECTS = [
         "year": 2025,
         "role": "",
         "url": "",
-        "order": 50
+        "order": 60
     },
     {
         "id": "gongsil",
@@ -110,28 +130,8 @@ window.PORTFOLIO_PROJECTS = [
             "./assets/image/projects/gongsil/0e9b4861-e0ee-4e97-b7e7-3294a52230e9.png",
             "./assets/image/projects/gongsil/d16652a9-c417-4e4d-8a8f-64c4ee285e7e.png"
         ],
-        "order": 60,
+        "order": 70,
         "role": "",
         "url": ""
-    },
-    {
-        "id": "project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65",
-        "title": "오니기리 — Texture Study",
-        "client": "개인 작업물",
-        "category": "AI 이미지 생성",
-        "description": "오니기리를 모티브로 다양한 소재와 질감의 시각적 표현을 탐구한 AI 이미지 생성 프로젝트입니다. 부드러운 섬유, 양모 펠트, 투명한 유리 등 서로 다른 물성을 적용하여 동일한 오브젝트가 소재에 따라 어떻게 다른 인상과 감성을 전달하는지 실험했습니다.",
-        "image": "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/0cb7bfab-c6d8-4191-b42d-3e8b024e1cb6.webp",
-        "images": [
-            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/b16aaa85-aa52-44b8-a469-fbef0d5ca10a.png",
-            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/ff733aa3-af37-4dfd-a498-6dbf13ad20d0.png",
-            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/79848780-7087-4d1b-ab01-d68a7b1d8853.png",
-            "./assets/image/projects/project-6e6e69eb-6fe4-4eb5-84e3-9a05c6250b65/cfd3e8ca-ec3b-4e77-8dbe-6626cb887eab.png"
-        ],
-        "confidential": false,
-        "year": null,
-        "role": "",
-        "url": "",
-        "order": 70,
-        "visible": true
     }
 ];
