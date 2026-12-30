@@ -264,7 +264,7 @@
 .works__grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 36px 16px;
+    gap: 30px 8px;
 }
 
 .work {
@@ -330,14 +330,14 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 12px;
+    padding-top: 8px;
 }
 
 .work__info h2 {
     min-width: 0;
     flex: 1;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: -.025em;
     overflow-wrap: anywhere;
@@ -664,9 +664,9 @@ html.is-detail-open .archive-page {
     .category-button { font-size: clamp(20px, 5vw, 30px); }
     .works__controls { margin-bottom: 12px; font-size: 12px; }
     .works__controls select { font-size: 12px; }
-    .works__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
+    .works__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; }
     .work__info { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 8px; }
-    .work__info h2 { font-size: 14px; }
+    .work__info h2 { font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
     .work__client { max-width: 100%; text-align: left; font-size: 12px; }
     .work__confidential { font-size: 12px; padding: 8px; gap: 8px; }
 
